@@ -131,7 +131,11 @@ cosubs <- names(all_muni_data_keys)[grepl('cosub',names(all_muni_data_keys))]
 all_muni_data_keys <- all_muni_data_keys |> 
   left_join(subrg, by='subrg_id') |> 
   mutate(subrg_nm = subregion) |> 
-  relocate(cosubs, .after=muni_name)
+  relocate(cosubs, .after=muni_name) |> 
+  mutate(mmc = case_when(
+    muni_name %in% c('Watertown', 'Lynn') ~ 1,
+    .default = mmc
+  ))
 
 fwrite(all_muni_data_keys, paste0("data-raw/muni_data_keys_",max(years),".csv"))
 
@@ -288,6 +292,7 @@ ej_sf <- readRDS('data-raw/environmental_justice_blockgroups_2020_shapefile.rds'
 # CTPS TAZ (traffic analysis zones) boundaries for TDM23 (and previous regional travel demand models)
 taz_sf <- readRDS('data-raw/taz_statewide.rds')
 
+# Spatial object of MA municipal boundaries, clipped to the coastline
 muni_coast_sf <- readRDS('data-raw/muni_coast_sf.rds')
 
 # ~~~ USER INPUT REQUIRED ~~~~ #
