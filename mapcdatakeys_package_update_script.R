@@ -283,7 +283,7 @@ nbhd_muni_xw <- read_csv("data-raw/nbhd_muni_xw.csv") |>
   left_join(muni_id.tbl, by = c("muni_name"))
 
 # ZIP Code to Municipality Crosswalk ---
-zip_muni_xw <- read_csv("data-raw/zip_muni_xw.csv")
+zip_muni_xw <- read_csv("data-raw/zip_muni_xw_revised.csv")
 
 
 # Environmental Justics Block Groups Shapefile for 2020
