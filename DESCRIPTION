@@ -16,15 +16,17 @@ Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
 Depends: 
-    R (>= 3.5)
+    R (>= 4.1)
 Imports: 
     data.table,
     dplyr,
     sf,
     stats,
-    tibble
+    tibble,
+    tidycensus,
+    tidyverse
 Suggests: 
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.0.0
-RoxygenNote: 7.3.3
+RoxygenNote: 8.0.0

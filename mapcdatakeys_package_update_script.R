@@ -11,8 +11,6 @@ library(sf)
 options(scipen = 999)
 set.seed(351)
 
-# if cloning repo to local machine, set wd to the mapcdatakeys folder
-# setwd("C:/Users/MAPCStaff/Desktop/GIT_Kontiki/mapcdatakeys/")
 
 # Use this function to get the 'latest' ACS Municipal GEOID (aka cosub id) for the given new year.
 
@@ -34,8 +32,7 @@ acs_name <- function(acs_year) {
     geography = "county subdivision",
     table = "B01001",
     year = acs_year,
-    state = 25,
-    cache_table = T
+    state = 25
   )  |>
     filter(variable == "B01001_001",
            !str_detect(NAME, "County subdivisions not defined")) |>
@@ -87,6 +84,11 @@ all_muni_data_keys <- muni_data_keys_new |>
   arrange(muni_id) |>
   #Assigns MPO affiliation to municipalities
   mutate(
+    rpa_name = case_when(
+      rpa_name == 'Berkshire County Regional Planning Commission' ~ 'Berkshire Regional Planning Commission',
+      rpa_acr == 'CCC' ~ 'Cape Cod Commission',
+      .default = rpa_name
+    ),
     mpo = case_when(
       muni_name == "Hanover" ~ "OCPC",
       muni_name == "Stoughton" ~ "OCPC",

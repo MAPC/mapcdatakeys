@@ -46,7 +46,7 @@ Step 3: Documentation
 If you have added or changed documentation you must run:
 devtools::document()
 before you can run 
-devtools:check()
+devtools::check()
 
 Unless you're creating a new package or have edited the documentation, this step is not necessary.
 
