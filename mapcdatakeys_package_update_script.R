@@ -287,6 +287,21 @@ nbhd_muni_xw <- read_csv("data-raw/nbhd_muni_xw.csv") |>
 # ZIP Code to Municipality Crosswalk ---
 zip_muni_xw <- read_csv("data-raw/zip_muni_xw_revised.csv")
 
+zip_muni_one_to_many_xw <- read_csv('data-raw/hud_zip_muni_xw_MA.csv') |> 
+  mutate(geoid=as.character(geoid)) |> 
+  left_join(all_muni_data_keys |> select(cosub_5y24,muni_name,muni_id), by=c('geoid' = 'cosub_5y24')) |> 
+  group_by(zip) |> 
+  mutate(zip_cnt = n()) |> 
+  ungroup() |> 
+  mutate(zip_uniq = case_when(zip_cnt==1 ~ 'Unique',
+                              .default = 'Non-Unique')
+         ) |> 
+  select(zip,zip_uniq,zip_cnt,muni_name,muni_id,tot_ratio,res_ratio,bus_ratio,oth_ratio) |> 
+  rename(fraction_of_zipcode_residential_addresses_in_muni = res_ratio,
+         fraction_of_zipcode_business_addresses_in_muni = bus_ratio,
+         fraction_of_zipcode_other_addresses_in_muni = oth_ratio,
+         fraction_of_zipcode_total_addresses_in_muni = tot_ratio)
+
 
 # Environmental Justics Block Groups Shapefile for 2020
 ej_sf <- readRDS('data-raw/environmental_justice_blockgroups_2020_shapefile.rds')
@@ -296,6 +311,8 @@ taz_sf <- readRDS('data-raw/taz_statewide.rds')
 
 # Spatial object of MA municipal boundaries, clipped to the coastline
 muni_coast_sf <- readRDS('data-raw/muni_coast_sf.rds')
+
+state_coast_sf <- readRDS('data-raw/state_coast_sf.rds')
 
 # ~~~ USER INPUT REQUIRED ~~~~ #
 # If you define any new or additional tables, please add them to the list below.
@@ -317,9 +334,11 @@ usethis::use_data(
   census_xw_mu,
   nbhd_muni_xw,
   zip_muni_xw,
+  zip_muni_one_to_many_xw,
   ej_sf,
   taz_sf,
   muni_coast_sf,
+  state_coast_sf,
   bg_muni_xw_2010,
   bg_muni_xw_2020,
   ct_muni_xw_2010,
