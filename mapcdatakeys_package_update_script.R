@@ -280,12 +280,12 @@ ct_muni_pop_xw_2020 <- read_csv("data-raw/ct20_muni_1to1_pop_crosswalk.csv")
 # Prisons, universities, airforce bases, etc.
 
 # Neighborhood to Municipality Crosswalk ---
-nbhd_muni_xw <- read_csv("data-raw/nbhd_muni_xw.csv") |>
-  dplyr::rename(muni_name = muni) |>
-  left_join(muni_id.tbl, by = c("muni_name"))
+nbhd_muni_xw <- read_csv("data-raw/neighborhood_muni_xw.csv") |>
+  left_join(muni_id.tbl, by = c("muni_name")) |> 
+  unique()
 
-# ZIP Code to Municipality Crosswalk ---
-zip_muni_xw <- read_csv("data-raw/zip_muni_xw_revised.csv")
+# ZIP Code to Municipality Crosswalk --- DEPRECATED
+# zip_muni_xw <- read_csv("data-raw/zip_muni_xw_revised.csv")
 
 zip_muni_one_to_many_xw <- read_csv('data-raw/hud_zip_muni_xw_MA.csv') |> 
   mutate(geoid=as.character(geoid)) |> 
@@ -296,7 +296,8 @@ zip_muni_one_to_many_xw <- read_csv('data-raw/hud_zip_muni_xw_MA.csv') |>
   mutate(zip_uniq = case_when(zip_cnt==1 ~ 'Unique',
                               .default = 'Non-Unique')
          ) |> 
-  select(zip,zip_uniq,zip_cnt,muni_name,muni_id,tot_ratio,res_ratio,bus_ratio,oth_ratio) |> 
+  rename(neighborhood = city) |> 
+  select(zip,zip_uniq,zip_cnt,neighborhood,muni_name,muni_id,tot_ratio,res_ratio,bus_ratio,oth_ratio) |> 
   rename(fraction_of_zipcode_residential_addresses_in_muni = res_ratio,
          fraction_of_zipcode_business_addresses_in_muni = bus_ratio,
          fraction_of_zipcode_other_addresses_in_muni = oth_ratio,
@@ -333,7 +334,6 @@ usethis::use_data(
   geog_xw_2020,
   census_xw_mu,
   nbhd_muni_xw,
-  zip_muni_xw,
   zip_muni_one_to_many_xw,
   ej_sf,
   taz_sf,
